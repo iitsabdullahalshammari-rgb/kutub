@@ -76,9 +76,8 @@ class Store extends ChangeNotifier {
   }
 
   Future<void> addPdf() async {
-    final r = await FilePicker.platform.pickFiles(type: FileType.custom, allowedExtensions: ['pdf']);
-    if (r == null || r.files.single.path == null) return;
-    final f = r.files.single;
+    final f = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: ['pdf']);
+    if (f == null || f.path == null) return;
     final id = DateTime.now().microsecondsSinceEpoch.toString();
     final dest = '${dir.path}/$id.pdf';
     await File(f.path!).copy(dest);
@@ -102,10 +101,10 @@ class Store extends ChangeNotifier {
   }
 
   Future<void> setCover(Book b) async {
-    final r = await FilePicker.platform.pickFiles(type: FileType.image);
-    if (r == null || r.files.single.path == null) return;
+    final f = await FilePicker.pickFile(type: FileType.image);
+    if (f == null || f.path == null) return;
     final dest = '${dir.path}/${b.id}_c${DateTime.now().millisecondsSinceEpoch}.jpg';
-    await File(r.files.single.path!).copy(dest);
+    await File(f.path!).copy(dest);
     b.cover = dest;
     save();
   }
