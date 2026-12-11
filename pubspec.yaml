@@ -1,0 +1,17 @@
+name: kutub
+description: مكتبة PDF بشكل كتاب
+publish_to: none
+version: 0.1.0+1
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  pdfrx: ^1.3.5
+  file_picker: ^8.1.2
+  path_provider: ^2.1.4
+  shared_preferences: ^2.3.2
+flutter:
+  uses-material-design: true
