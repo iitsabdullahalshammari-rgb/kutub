@@ -10,7 +10,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   pdfrx: ^2.4.6
-  file_picker: ^8.1.2
+  file_picker: ^13.6.0
   path_provider: ^2.1.4
   shared_preferences: ^2.3.2
 flutter:
