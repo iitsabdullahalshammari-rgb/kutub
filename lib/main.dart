@@ -137,7 +137,7 @@ class App extends StatelessWidget {
         builder: (_, __) {
           final seed = const Color(0xFF8D6E4B);
           final light = ThemeData(
-              colorScheme: ColorScheme.fromSeed(seed: seed).copyWith(),
+              colorScheme: ColorScheme.fromSeed(seedColor: seed).copyWith(),
               scaffoldBackgroundColor: store.sepia ? const Color(0xFFF1E4C8) : const Color(0xFFFAF3E3),
               useMaterial3: true);
           return MaterialApp(
@@ -145,7 +145,7 @@ class App extends StatelessWidget {
             themeMode: store.mode,
             theme: light,
             darkTheme: ThemeData(
-                colorScheme: ColorScheme.fromSeed(seed: seed, brightness: Brightness.dark), useMaterial3: true),
+                colorScheme: ColorScheme.fromSeed(seedColor: seed, brightness: Brightness.dark), useMaterial3: true),
             supportedLocales: const [Locale('ar'), Locale('en')],
             localizationsDelegates: const [
               GlobalMaterialLocalizations.delegate,
